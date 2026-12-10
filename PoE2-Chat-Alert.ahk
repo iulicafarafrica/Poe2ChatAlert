@@ -1359,15 +1359,14 @@ ParseItemsJson(json)
         }
     }
 
+    if (order.Length() = 0)
+        return -1
+
     out := ""
     for i, ln in order
         out .= ln . "`r`n"
-    f := FileOpen(ItemsFile, "w", "UTF-8-RAW")
-    if IsObject(f)
-    {
-        f.Write(out)
-        f.Close()
-    }
+    if !StoreWrite(ItemsFile, out)     ; atomic: never truncate the database on a failed write
+        return -1
     return order.Length()
 }
 
@@ -2996,7 +2995,6 @@ DoImportProfile(src)
     RefreshWordList()
     return added
 }
-    Loop, Parse, out, `n, `r
 
 BtnCopy:
     row := HistSelRow()
@@ -3065,6 +3063,10 @@ return
 BtnClear:
     History := []
     HistView := []
+    HistShowRow := 0
+    StoreWrite(HistoryFile, "")     ; truncate the file too (keep it existing:
+                                    ; a missing file would re-migrate the legacy INI history)
+    HistoryLines := 0
     Gui, Main:Default
     Gui, Main:ListView, HistLV
     LV_Delete()
