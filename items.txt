@@ -2077,6 +2077,7 @@ currency|Opiloti's Soul Core of Assault|0
 currency|Guatelitzi's Soul Core of Endurance|0
 currency|Soul Core of Quipolatl|0
 currency|Soul Core of Atmohua|0
+currency|Soul Core of Vizoma|0
 currency|Bear Idol|0
 currency|Boar Idol|0
 currency|Cat Idol|0
