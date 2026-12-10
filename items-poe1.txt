@@ -391,6 +391,7 @@ accessory|Triumvirate Authority|1
 accessory|Umbilicus Immortalis|1
 accessory|Ungil's Harmony|1
 accessory|Unholy Accomplice|1
+accessory|Unwilling Embrace|1
 accessory|Uul-Netol's Vow|1
 accessory|Uzaza's Meadow|1
 accessory|Uzaza's Mountain|1
@@ -1101,6 +1102,7 @@ armour|Hateforge|1
 armour|Heatshiver|1
 armour|Hellbringer|1
 armour|Heretic's Veil|1
+armour|Hide of the Vendigo|1
 armour|Honourhome|1
 armour|Howlcrack|1
 armour|Hrimburn|1
@@ -1159,6 +1161,7 @@ armour|Maligaro's Virtuosity|1
 armour|Maloney's Mechanism|1
 armour|Maloney's Nightfall|1
 armour|Manastorm|1
+armour|Mantle of Dreams|1
 armour|March of the Legion|1
 armour|Mark of the Red Covenant|1
 armour|Martyr's Crown|1
@@ -1187,6 +1190,7 @@ armour|Omeyocan|1
 armour|Ondar's Clasp|1
 armour|Victario's Flight|1
 armour|Orbala's Stand|1
+armour|Ordered Fate|1
 armour|Oskarm|1
 armour|Painseeker|1
 armour|Perepiteia|1
@@ -1384,6 +1388,7 @@ armour|Tukohama's Fortress|1
 armour|Unyielding Flame|1
 armour|Usurper's Penance|1
 armour|Vaal Caress|1
+armour|Veil of Flesh|1
 armour|Veil of the Night|1
 armour|Veruso's Ambition|1
 armour|Veruso's Battering Rams|1
@@ -2011,12 +2016,15 @@ currency|Tattoo of the Valako Shaman|0
 currency|Loyalty Tattoo of Kiloava|0
 currency|Tattoo of the Valako Makanga|0
 currency|Lightless Astrolabe|0
+currency|Feral Astrolabe|0
+currency|Immortal Astrolabe|0
 currency|Fungal Astrolabe|0
 currency|Grasping Astrolabe|0
 currency|Deceptive Astrolabe|0
 currency|Runic Astrolabe|0
 currency|Templar Astrolabe|0
 currency|Fruiting Astrolabe|0
+currency|Royal Astrolabe|0
 currency|Timeless Astrolabe|0
 currency|Nameless Astrolabe|0
 currency|Chaotic Astrolabe|0
@@ -2038,6 +2046,7 @@ currency|Facetor's Lens|0
 currency|Orb of Augmentation|0
 currency|Exalted Orb|0
 currency|Elder's Exalted Orb|0
+currency|Originator's Exalted Orb|0
 currency|Shaper's Exalted Orb|0
 currency|Exalted Shard|0
 currency|Orb of Remembrance|0
@@ -2213,6 +2222,7 @@ currency|Wailing Essence of Torment|0
 currency|Screaming Essence of Torment|0
 currency|Shrieking Essence of Torment|0
 currency|Deafening Essence of Torment|0
+currency|Essence of Trickery|0
 currency|Whispering Essence of Woe|0
 currency|Muttering Essence of Woe|0
 currency|Weeping Essence of Woe|0
@@ -2371,7 +2381,9 @@ currency|Master Cartographer's Seal|0
 currency|Apprentice Cartographer's Seal|0
 currency|Journeyman Cartographer's Seal|0
 currency|Uncarved Gemstone|0
+currency|Primordial Exalted Orb|0
 currency|Veiled Scarab|0
+currency|Frayed Thread|0
 currency|Engineer's Orb|0
 currency|Infused Engineer's Orb|0
 currency|Engineer's Shard|0
@@ -2391,6 +2403,7 @@ currency|Valdo's Puzzle Box|0
 currency|Blacksmith's Whetstone|0
 currency|Coin of Restoration|0
 currency|Coin of Desecration|0
+currency|Soul Core of Instability|0
 currency|Soul Core of Intellect|0
 currency|Soul Core of Finesse|0
 currency|Soul Core of Might|0
@@ -2406,6 +2419,7 @@ currency|Maraketh Enshrouding Crystal|0
 currency|Imperial Enshrouding Crystal|0
 currency|Karui Enshrouding Crystal|0
 currency|Vaal Enshrouding Crystal|0
+currency|Afarud Enshrouding Crystal|0
 currency|Templar Enshrouding Crystal|0
 currency|Clear Oil|0
 currency|Opalescent Oil|0
@@ -2464,6 +2478,7 @@ currency|Influenced Scouting Report|0
 currency|Operative's Scouting Report|0
 currency|Comprehensive Scouting Report|0
 currency|Singular Scouting Report|0
+currency|Cryptic Astrolabe|0
 currency|Merrick's Ducat|0
 currency|The Genteel's Ducat|0
 currency|The Changeling's Ducat|0
@@ -2549,8 +2564,19 @@ currency|Hand of Arimor|0
 currency|Abberathine Horns|0
 currency|Admiral Proclar's Pipe|0
 currency|Alchemical Chalice|0
+currency|Allflame Ember of the Multitude|0
+currency|Allflame Ember of Kulemak|0
+currency|Allflame Ember of the Ethereal|0
+currency|Allflame Ember of the Cloister|0
 currency|Royal Visage|0
 currency|Crescent Splinter|0
+currency|Allflame Ember of the Gilded|0
+currency|Allflame Ember of Flesh|0
+currency|Allflame Ember of the Divine|0
+currency|Allflame Ember of Propagation|0
+currency|Allflame Ember of Resplendence|0
+currency|Allflame Ember of Toads|0
+currency|Allflame Ember of the Wildwood|0
 currency|Primordial Fragment|0
 currency|Cloth Belt Piece|0
 currency|Callous Mask Piece|0
@@ -2568,22 +2594,35 @@ currency|11724|0
 currency|1215|0
 currency|12635|0
 currency|14879|0
+currency|15108|0
 currency|15595|0
 currency|16355|0
 currency|16982|0
+currency|17533|0
 currency|17684|0
+currency|18545|0
+currency|18547|0
 currency|19420|0
 currency|19776|0
+currency|19828|0
 currency|19999|0
+currency|20216|0
 currency|20343|0
+currency|2144|0
 currency|22278|0
+currency|22593|0
+currency|2279|0
+currency|23253|0
 currency|24414|0
 currency|24497|0
 currency|25202|0
 currency|25302|0
+currency|2545|0
 currency|25747|0
 currency|26156|0
 currency|26468|0
+currency|26732|0
+currency|27716|0
 currency|27782|0
 currency|27821|0
 currency|28018|0
@@ -2606,8 +2645,10 @@ currency|35076|0
 currency|35162|0
 currency|35484|0
 currency|36207|0
+currency|36357|0
 currency|36556|0
 currency|36866|0
+currency|36946|0
 currency|3756|0
 currency|3775|0
 currency|38080|0
@@ -2617,32 +2658,45 @@ currency|39459|0
 currency|4003|0
 currency|40753|0
 currency|41363|0
+currency|41751|0
 currency|41763|0
 currency|42115|0
+currency|42556|0
 currency|42558|0
 currency|42968|0
 currency|43016|0
+currency|43432|0
 currency|43561|0
 currency|44170|0
 currency|44259|0
 currency|44313|0
 currency|44762|0
 currency|45792|0
+currency|4651|0
+currency|46524|0
+currency|46612|0
 currency|47088|0
 currency|4755|0
 currency|47634|0
+currency|47897|0
 currency|48831|0
+currency|49159|0
+currency|49687|0
 currency|49777|0
 currency|5132|0
 currency|51403|0
 currency|51878|0
 currency|52736|0
+currency|53075|0
 currency|53116|0
 currency|53902|0
 currency|53973|0
 currency|54446|0
+currency|54575|0
 currency|54757|0
 currency|5647|0
+currency|57536|0
+currency|57690|0
 currency|57831|0
 currency|57839|0
 currency|58981|0
@@ -2654,10 +2708,13 @@ currency|60732|0
 currency|6074|0
 currency|62685|0
 currency|63065|0
+currency|64256|0
 currency|64414|0
 currency|64812|0
 currency|6755|0
+currency|737|0
 currency|7465|0
+currency|8544|0
 currency|8823|0
 currency|Curio of Absorption|1
 currency|Curio of Consumption|1
@@ -2741,6 +2798,7 @@ flask|Coralito's Signature|1
 flask|Coruscating Elixir|1
 flask|Divination Distillate|1
 flask|Doedre's Elixir|1
+flask|Dreadmaidens' Sacrament|1
 flask|Dying Sun|1
 flask|Elixir of the Unbroken Circle|1
 flask|Forbidden Taste|1
@@ -2783,6 +2841,7 @@ gem|Animate Guardian|0
 gem|Animate Weapon|0
 gem|Arc|0
 gem|Arcane Cloak|0
+gem|Arcane Link|0
 gem|Arcanist Brand|0
 gem|Arctic Armour|0
 gem|Creeping Frost|0
@@ -3387,6 +3446,7 @@ jewel|Assembled Eye Jewel|0
 jewel|Murderous Eye Jewel|0
 jewel|Searching Eye Jewel|0
 jewel|Ghastly Eye Jewel|0
+jewel|Mycelium Core|0
 jewel|Viridian Jewel|0
 jewel|Cobalt Jewel|0
 jewel|Large Cluster Jewel|0
@@ -3504,6 +3564,7 @@ jewel|Primordial Harmony|1
 jewel|Primordial Might|1
 jewel|Pugilist|1
 jewel|Pure Talent|1
+jewel|Putrid Seed|1
 jewel|Quickening Covenant|1
 jewel|Rain of Splinters|1
 jewel|Rapid Expansion|1
@@ -3594,10 +3655,9 @@ map|Zorath's Eye of Authority|0
 map|Echo of Reverence|0
 map|Echo of Trauma|0
 map|Echo of Loneliness|0
-map|Allflame Ember of Kulemak|0
 map|Ancient Reliquary Key|0
-map|Allflame Ember of the Ethereal|0
 map|Simulacrum|0
+map|Cursed Poppet|0
 map|Chayula's Breachstone|0
 map|Chayula's Flawless Breachstone|0
 map|Tul's Breachstone|0
@@ -3666,19 +3726,14 @@ map|Mortal Rage|0
 map|Mortal Hope|0
 map|Mortal Ignorance|0
 map|Mortal Grief|0
-map|Allflame Ember of the Gilded|0
 map|Maven's Invitation: The Atlas|0
-map|Allflame Ember of Flesh|0
 map|Mercenary Warrant|0
 map|Incandescent Invitation|0
 map|Polaric Invitation|0
 map|Screaming Invitation|0
 map|Writhing Invitation|0
-map|Allflame Ember of Propagation|0
-map|Allflame Ember of Resplendence|0
 map|An Audience With The King|0
 map|Blood-filled Vessel|0
-map|Allflame Ember of Toads|0
 map|Reverent Reliquary Key|0
 map|Visceral Reliquary Key|0
 map|Traumatic Reliquary Key|0
@@ -3691,7 +3746,6 @@ map|Decaying Reliquary Key|0
 map|Forgotten Reliquary Key|0
 map|Vaal Reliquary Key|0
 map|Voidborn Reliquary Key|0
-map|Allflame Ember of the Wildwood|0
 map|Nightmare Map|0
 map|Valdo Map|0
 map|Shaper Guardian Map|0
@@ -3893,52 +3947,32 @@ map|Winged Reliquary Scarab|0
 map|Titanic Scarab|0
 map|Titanic Scarab of Treasures|0
 map|Titanic Scarab of Legend|0
+map|Abyss Thread|0
+map|Bestiary Thread|0
+map|Betrayal Thread|0
+map|Blight Thread|0
+map|Breach Thread|0
+map|Expedition Thread|0
+map|Incursion Thread|0
+map|Legion Thread|0
+map|Ritual Thread|0
+map|Ultimatum Thread|0
 map|Inscribed Ultimatum|0
 map|10687|0
 map|12937|0
 map|1371|0
-map|15108|0
-map|17533|0
-map|18545|0
-map|18547|0
-map|19828|0
-map|20216|0
 map|21257|0
-map|2144|0
-map|22593|0
-map|2279|0
-map|23253|0
 map|2336|0
 map|25370|0
-map|2545|0
-map|26732|0
-map|27716|0
-map|36357|0
-map|36946|0
-map|41751|0
-map|42556|0
 map|43308|0
-map|43432|0
 map|43927|0
 map|4592|0
-map|4651|0
-map|46524|0
-map|46612|0
 map|47614|0
-map|47897|0
-map|49159|0
-map|49687|0
-map|53075|0
 map|53637|0
 map|54239|0
-map|54575|0
-map|57536|0
-map|57690|0
 map|58250|0
-map|64256|0
 map|7088|0
-map|737|0
-map|8544|0
+map|AbyssalTemplar|0
 map|Acton's Nightmare|1
 map|Altered Distant Memory|1
 map|Augmented Distant Memory|1
@@ -4416,6 +4450,7 @@ weapon|Augyre|1
 weapon|Aurumvorax|1
 weapon|Axiom Perpetuum|1
 weapon|Balefire|1
+weapon|Bane of the Apostate|1
 weapon|Beltimber Blade|1
 weapon|Bino's Kitchen Knife|1
 weapon|Bitterdream|1
@@ -4441,6 +4476,7 @@ weapon|Chober Chaber|1
 weapon|Clayshaper|1
 weapon|Cold Iron Point|1
 weapon|Corona Solaris|1
+weapon|Corpse Rose|1
 weapon|Cospri's Malice|1
 weapon|Cybil's Paw|1
 weapon|Daresso's Passion|1
@@ -4643,6 +4679,7 @@ weapon|The Blood Thorn|1
 weapon|The Burden of Shadows|1
 weapon|The Cauteriser|1
 weapon|The Consuming Dark|1
+weapon|The Covetous Dark|1
 weapon|The Crimson Storm|1
 weapon|The Crustacean's Call|1
 weapon|The Dancing Dervish|1
@@ -4680,6 +4717,7 @@ weapon|The Stormheart|1
 weapon|The Stormwall|1
 weapon|The Supreme Truth|1
 weapon|The Surging Thoughts|1
+weapon|The Sword of Ages|1
 weapon|The Tempest|1
 weapon|The Tempestuous Steel|1
 weapon|The Wasp Nest|1
@@ -5394,6 +5432,7 @@ enshrouded item|Enshrouded Body Armour|0
 enshrouded item|Enshrouded Boots|0
 enshrouded item|Enshrouded Gloves|0
 enshrouded item|Enshrouded Helmet|0
+enshrouded item|Enshrouded Quiver|0
 enshrouded item|Enshrouded Shield|0
 chart|Coral Forest Chart|0
 chart|Coral Reef Chart|0
@@ -5414,3 +5453,167 @@ chart|SeaPillars|0
 chart|SunkenTotems|0
 chart|UnderseaGroves|0
 chart|UnremarkableSeabed|0
+viscera|Flaming Goat Hoof|0
+viscera|Primate Foot|0
+viscera|Al-Hezmin's Head|0
+viscera|Bandit Witch's Head|0
+viscera|Galvanic Tentacle|0
+viscera|Bear Head|0
+viscera|Boar Head|0
+viscera|Stag Head|0
+viscera|Spider Queen's Head|0
+viscera|Templar Skull|0
+viscera|Bloodied Arm|0
+viscera|Prosthetic Leg|0
+viscera|Champion's Banner|0
+viscera|Baran's Head|0
+viscera|Gladiator's Heart|0
+viscera|Chimeral Eye|0
+viscera|Arachnid Fangs|0
+viscera|Osseous Scythe|0
+viscera|Chitinous Leg|0
+viscera|Necromancer's Mask|0
+viscera|Bonestalker's Ribcage|0
+viscera|Lithic Haunches|0
+viscera|Hollowed Skull|0
+viscera|Pit Fighter's Helm|0
+viscera|Sea Witch's Tentacle|0
+viscera|Warden's Arm|0
+viscera|Calcified Leg|0
+viscera|Cutthroat's Head|0
+viscera|Aristocrat's Torso|0
+viscera|Soldier's Head|0
+viscera|Heretical Tome|0
+viscera|Skeletal Warrior's Leg|0
+viscera|Gelid Fangs|0
+viscera|Chimera's Head|0
+viscera|Coagulated Essence|0
+viscera|Constrictor's Head|0
+viscera|Coven Queen's Crown|0
+viscera|Swordmaster's Blade|0
+viscera|Hag's Head|0
+viscera|Inquisitor's Head|0
+viscera|Witch's Head|0
+viscera|Scout's Bow|0
+viscera|Hag's Stomach|0
+viscera|Despot's Fist|0
+viscera|Flayed Arm|0
+viscera|Drox's Head|0
+viscera|Crustacean's Claw|0
+viscera|Eater of Worlds' Head|0
+viscera|Scarecrow's Pitchfork|0
+viscera|Elder's Head|0
+viscera|Enslaver's Head|0
+viscera|Eradicator's Head|0
+viscera|Mariner's Tricorne|0
+viscera|Severed Stinger|0
+viscera|Scorched Arm|0
+viscera|Skeleton Wheel|0
+viscera|Severed Scythe-hand|0
+viscera|Desert Queen's Crown|0
+viscera|Gemling Torso|0
+viscera|Voltaic Skull|0
+viscera|General's Head|0
+viscera|Golemic Stone|0
+viscera|Scholar's Leg|0
+viscera|Voltaic Apparatus|0
+viscera|Gargantuan Claws|0
+viscera|Ornate Torso|0
+viscera|Blackened Lungs|0
+viscera|Captain's Leg|0
+viscera|Pocked Arm|0
+viscera|Lunar Bow|0
+viscera|Resplendent Sceptre|0
+viscera|Molten Core|0
+viscera|Armoured Leg|0
+viscera|Hallowed Descry|0
+viscera|Infested Torso|0
+viscera|Vulture's Gut|0
+viscera|Hydra's Head|0
+viscera|Incarnation of Dread's Head|0
+viscera|Incarnation of Fear's Head|0
+viscera|Incarnation of Neglect's Cube|0
+viscera|Skeletal Archer's Arm|0
+viscera|Justicar's Helm|0
+viscera|Blazing Skull|0
+viscera|Ravenous Skull|0
+viscera|Brute's Arm|0
+viscera|Bandit Rogue's Head|0
+viscera|Totemic Visage|0
+viscera|Broken Bust|0
+viscera|Crescent Blade|0
+viscera|Corrupted Carapace|0
+viscera|Inquisitor's Claw|0
+viscera|Defaced Bust|0
+viscera|Flaming Furnace|0
+viscera|Maven's Orrery|0
+viscera|Siren's Tentacle|0
+viscera|Desert Sword|0
+viscera|Minotaur's Head|0
+viscera|Chaos Golem's Core|0
+viscera|Blackguard's Leg|0
+viscera|Nightmarish Wings of Catarina|0
+viscera|Nightmarish Book of Depravity|0
+viscera|Nightmarish Wings of Lycia|0
+viscera|Nightmarish Head of Uhtred|0
+viscera|Nightmarish Core of the Unbreakable|0
+viscera|Bandit Warrior's Head|0
+viscera|Ghostly Claw|0
+viscera|Severed Rhoa Head|0
+viscera|Overseer's Whip|0
+viscera|Spined Claws|0
+viscera|Phoenix's Head|0
+viscera|Thaumaturge's Head|0
+viscera|Engorged Eye|0
+viscera|Pocked Leg|0
+viscera|Infected Leg|0
+viscera|Diseased Wing|0
+viscera|Adherent's Crown|0
+viscera|Purifier's Head|0
+viscera|Ursine Flesh|0
+viscera|Conjoined Hound Head|0
+viscera|Charred Leg|0
+viscera|Noble's Head|0
+viscera|Arachnid Egg Sac|0
+viscera|Searing Exarch's Descry|0
+viscera|Cobra Tail|0
+viscera|Scorpion Stinger|0
+viscera|Shaper's Head|0
+viscera|Flayed Visage|0
+viscera|Lion's Claws|0
+viscera|Bat's Wings|0
+viscera|Sirus' Head|0
+viscera|Skeletal Tail|0
+viscera|Osseous Talon|0
+viscera|Solar Shield|0
+viscera|Elemental Essence|0
+viscera|Sun-bleached Breastplate|0
+viscera|Poacher's Leg|0
+viscera|Flesh-fused Lantern|0
+viscera|Spectral Hood|0
+viscera|Statue Leg|0
+viscera|Flaming Ribbon|0
+viscera|Voidbearer's Leg|0
+viscera|Vendigo Claws|0
+viscera|Spiked Carapace|0
+viscera|Golden Ankh|0
+viscera|Carved Haunches|0
+viscera|Dessicated Head|0
+viscera|Scholar's Arm|0
+viscera|King Crab's Claw|0
+viscera|Ancestor's Club|0
+viscera|Devourer's Antenna|0
+viscera|Skeletal Beast Leg|0
+viscera|Distended Stomach|0
+viscera|Goatman's Horn|0
+viscera|Vaal Appendage|0
+viscera|Artificial Appendage|0
+viscera|Construct's Head|0
+viscera|Venarius' Scripture|0
+viscera|Veritania's Head|0
+viscera|Smouldering Leg|0
+viscera|Templar Banner|0
+viscera|Wraith Claws|0
+viscera|Smuggler's Hand|0
+viscera|Arachnid Leg|0
+viscera|Terrifying Maw|0
