@@ -74,13 +74,14 @@ HistoryMem   := 200        ; history rows kept in memory
 ; -------------------- theme --------------------
 cBg     := "1E1E22"
 cPanel  := "26262C"
+cCard   := "2F2F3B"
 cLine   := "34343D"
 cText   := "E6E6E9"
 cDim    := "9A9AA2"
 cGold   := "C8A55B"
 cGood   := "5E9E58"
 cBad    := "C0483F"
-cBtn    := "33333C"
+cBtn    := "3D3D4A"
 cBtnOn  := "3E5A3E"
 cYellow := "D9C24A"
 cInput  := "1E1E22"
@@ -163,8 +164,13 @@ hToast       := ""
 SettingsOpen := 0
 CtxRow       := 0
 StatusMsg    := "starting..."
+FBList       := []          ; main-window flat buttons registered for hover: {name, bg, hover}
+FBHover      := 0           ; hwnd of the flat button currently hovered (0 = none)
+BgMap        := {}          ; hwnd -> {bk, fg, brush} for statically colored Text controls
+BrushCache   := {}          ; hex color -> HBRUSH (shared, never deleted)
 
 ; ------------------------------------------------------------
+OnMessage(0x138, "CtlColorStatic")     ; WM_CTLCOLORSTATIC: real background colors for Text controls
 InitConfig()
 BuildMainGui()
 RefreshHistory()
@@ -2043,7 +2049,8 @@ ShowAlert(word, cat, player, msg, kind := "", prio := 0, priceTxt := "", priceDr
 
     Gui, Alert:New, +AlwaysOnTop +ToolWindow -Caption +E0x20 +HWNDhAlert, %AppName%
     Gui, Alert:Color, 16161C
-    Gui, Alert:Add, Text, x0 y0 w6 h%h% Background%col%,
+    Gui, Alert:Add, Text, x0 y0 w6 h%h% Background%col% +HWNDhBar,
+    RegBg(hBar, col, col)
 
     Gui, Alert:Font, s8 bold c%cDim%, Segoe UI
     Gui, Alert:Add, Text, x20 y10 w%w2% BackgroundTrans, CHAT ALERT
@@ -2072,6 +2079,7 @@ ShowAlert(word, cat, player, msg, kind := "", prio := 0, priceTxt := "", priceDr
     }
 
     Gui, Alert:Show, % "x" . xPos . " y" . yPos . " w" . w . " h" . h . " NoActivate", %AppName%
+    RoundWindow(hAlert, 14)
     WinSet, Transparent, 0, ahk_id %hAlert%
     Loop, 14
     {
@@ -2110,7 +2118,8 @@ CopyToast(text, kind := "ok")
     tw := w - 64
     Gui, Toast:New, +AlwaysOnTop +ToolWindow -Caption +E0x20 +HWNDhToast, %AppName%
     Gui, Toast:Color, %cBg%
-    Gui, Toast:Add, Text, x0 y0 w6 h44 Background%col%,
+    Gui, Toast:Add, Text, x0 y0 w6 h44 Background%col% +HWNDhTBar,
+    RegBg(hTBar, col, col)
     Gui, Toast:Font, s10 bold c%col%, Segoe UI
     Gui, Toast:Add, Text, x16 y0 w34 h44 Center BackgroundTrans, % (kind = "err") ? "!" : "OK"
     Gui, Toast:Font, s10 norm c%cText%, Segoe UI
@@ -2118,6 +2127,7 @@ CopyToast(text, kind := "ok")
     xPos := Round((A_ScreenWidth - w) / 2)
     yPos := A_ScreenHeight - 96
     Gui, Toast:Show, % "x" . xPos . " y" . yPos . " w" . w . " h44 NoActivate",
+    RoundWindow(hToast, 10)
     SetTimer, ToastClose, -1800
 }
 
@@ -2169,7 +2179,7 @@ BuildOverlay()
 {
     global MatchCount, OverlayLines, OVCount, OVLV
     Gui, Overlay:Destroy
-    Gui, Overlay:New, +AlwaysOnTop +ToolWindow -Caption +E0x08000020, Chat Alert overlay
+    Gui, Overlay:New, +AlwaysOnTop +ToolWindow -Caption +E0x08000020 +HWNDhOverlayDlg, Chat Alert overlay
     Gui, Overlay:Color, 12131A
     Gui, Overlay:Font, s9 bold cD9A441, Segoe UI
     Gui, Overlay:Add, Text, x14 y12 w292 h18 BackgroundTrans, ● CHAT ALERT — LIVE
@@ -2190,6 +2200,8 @@ BuildOverlay()
     }
     x := A_ScreenWidth - 320 - 20
     Gui, Overlay:Show, % "x" . x . " y20 w320 h248 NoActivate", Chat Alert overlay
+    DarkenVar("Overlay", "OVLV", "DarkMode_Items")
+    RoundWindow(hOverlayDlg, 12)
 }
 
 RefreshOverlayMenu()
@@ -2206,11 +2218,157 @@ return
 ; ============================================================
 ;  MAIN WINDOW
 ; ============================================================
+; -------------------- UI refresh helpers --------------------
+HexToRef(hex)
+{
+    r := "0x" . SubStr(hex, 1, 2)
+    g := "0x" . SubStr(hex, 3, 2)
+    b := "0x" . SubStr(hex, 5, 2)
+    return (b << 16) | (g << 8) | r
+}
+
+GetBrush(hex)
+{
+    global BrushCache
+    if (BrushCache.HasKey(hex))
+        return BrushCache[hex]
+    br := DllCall("gdi32\CreateSolidBrush", "UInt", HexToRef(hex), "Ptr")
+    BrushCache[hex] := br
+    return br
+}
+
+RegBg(hwnd, bgHex, fgHex)
+{
+    global BgMap
+    if !hwnd
+        return
+    BgMap[hwnd] := {bk: HexToRef(bgHex), fg: HexToRef(fgHex), brush: GetBrush(bgHex)}
+}
+
+SetStaticBg(hwnd, bgHex)
+{
+    global BgMap
+    if (!hwnd or !BgMap.HasKey(hwnd))
+        return
+    BgMap[hwnd].bk := HexToRef(bgHex)
+    BgMap[hwnd].brush := GetBrush(bgHex)
+    DllCall("user32\InvalidateRect", "Ptr", hwnd, "Ptr", 0, "Int", 1)
+}
+
+CtlColorStatic(wParam, lParam)
+{
+    global BgMap
+    if (BgMap.HasKey(lParam))
+    {
+        info := BgMap[lParam]
+        DllCall("gdi32\SetBkColor", "Ptr", wParam, "UInt", info.bk)
+        DllCall("gdi32\SetTextColor", "Ptr", wParam, "UInt", info.fg)
+        return info.brush
+    }
+    return ""
+}
+
+ShadeHex(hex, amt)
+{
+    r := ("0x" . SubStr(hex, 1, 2)) + amt
+    g := ("0x" . SubStr(hex, 3, 2)) + amt
+    b := ("0x" . SubStr(hex, 5, 2)) + amt
+    r := r < 0 ? 0 : (r > 255 ? 255 : r)
+    g := g < 0 ? 0 : (g > 255 ? 255 : g)
+    b := b < 0 ? 0 : (b > 255 ? 255 : b)
+    digs := "0123456789ABCDEF"
+    out := ""
+    for i, v in [r, g, b]
+        out .= SubStr(digs, Floor(v / 16) + 1, 1) . SubStr(digs, Mod(v, 16) + 1, 1)
+    return out
+}
+
+DarkenNative(h, theme := "DarkMode_Explorer")
+{
+    if !h
+        return
+    try DllCall("uxtheme\SetWindowTheme", "Ptr", h, "Str", theme, "Ptr", 0)
+}
+
+DarkenVar(gui, var, theme := "DarkMode_Explorer")
+{
+    GuiControlGet, h, %gui%:Hwnd, %var%
+    DarkenNative(h, theme)
+    if (theme = "DarkMode_Items")
+    {
+        ; ListView headers keep the light theme unless themed directly
+        hh := DllCall("user32\SendMessage", "Ptr", h, "UInt", 0x101F, "Ptr", 0, "Ptr", 0, "Ptr")
+        DarkenNative(hh, "DarkMode_Explorer")
+        DllCall("user32\InvalidateRect", "Ptr", hh, "Ptr", 0, "Int", 1)
+        DllCall("user32\InvalidateRect", "Ptr", h, "Ptr", 0, "Int", 1)
+    }
+}
+
+DarkTitleBar(h)
+{
+    if !h
+        return
+    VarSetCapacity(v, 4, 0)
+    NumPut(1, v, 0, "Int")
+    try DllCall("dwmapi\DwmSetWindowAttribute", "Ptr", h, "Int", 20, "Ptr", &v, "Int", 4)
+}
+
+RoundWindow(h, radius := 14)
+{
+    if !h
+        return
+    try {
+        WinGetPos, , , w, hgt, ahk_id %h%
+        if (!w or !hgt)
+            return
+        rgn := DllCall("gdi32\CreateRoundRectRgn", "Int", 0, "Int", 0, "Int", w + 1, "Int", hgt + 1, "Int", radius * 2, "Int", radius * 2, "Ptr")
+        if rgn
+            DllCall("user32\SetWindowRgn", "Ptr", h, "Ptr", rgn, "Int", 1)
+    }
+}
+
 FlatBtn(x, y, w, h, text, label, bg, fg)
 {
-    opt := "x" . x . " y" . y . " w" . w . " h" . h . " Center 0x200 Background" . bg . " c" . fg . " g" . label
+    global FBList
+    opt := "x" . x . " y" . y . " w" . w . " h" . h . " Center Border 0x200 Background" . bg . " c" . fg . " g" . label . " +HWNDhFBt"
     Gui, Main:Add, Text, %opt%, %text%
+    RegBg(hFBt, bg, fg)
+    FBList.Push({hwnd: hFBt, bg: bg, hover: ShadeHex(bg, 24)})
 }
+
+BtnHoverPoll:
+    global FBList, FBHover
+    try {
+        MouseGetPos, mx, my
+        pt := (my << 32) | (mx & 0xFFFFFFFF)
+        hCtrl := DllCall("WindowFromPoint", "Int64", pt, "Ptr")
+        newHover := 0, newBg := ""
+        for i, b in FBList
+        {
+            if (hCtrl = b.hwnd)
+            {
+                newHover := b.hwnd
+                newBg := b.hover
+                break
+            }
+        }
+        if (newHover != FBHover)
+        {
+            if (FBHover)
+            {
+                for i, b in FBList
+                    if (b.hwnd = FBHover)
+                    {
+                        SetStaticBg(FBHover, b.bg)
+                        break
+                    }
+            }
+            FBHover := newHover
+            if (newHover)
+                SetStaticBg(newHover, newBg)
+        }
+    }
+return
 
 ShowWordOpts(row)
 {
@@ -2219,7 +2377,7 @@ ShowWordOpts(row)
     WordOptRow := row
     o := Words[row]
     Gui, WordOpt:Destroy
-    Gui, WordOpt:+OwnerMain -MaximizeBox -Resize
+    Gui, WordOpt:+OwnerMain +HWNDhWordOptDlg -MaximizeBox -Resize
     Gui, WordOpt:Color, %cBg%
     Gui, WordOpt:Font, s9 norm c%cDim%, Segoe UI
     Gui, WordOpt:Add, Text, x18 y14 w320 h18, Options for this word:
@@ -2240,6 +2398,8 @@ ShowWordOpts(row)
     GuiControl, WordOpt:ChooseString, WoPrio, %psel%
     Gui, WordOpt:Add, Button, x18 y220 w110 h30 Default gWordOptSave, Save
     Gui, WordOpt:Add, Button, x140 y220 w110 h30 gWordOptCancel, Cancel
+    DarkenVar("WordOpt", "WoPrio")
+    DarkTitleBar(hWordOptDlg)
     Gui, WordOpt:Show, w320 h264, Word options
     return
 }
@@ -2273,8 +2433,8 @@ return
 
 BuildMainGui()
 {
-    global AppName, cBg, cPanel, cLine, cText, cDim, cGold, cBtn, cBtnOn, cInput
-    global Volume, Muted, LogPath, ProfileList, GameMode
+    global AppName, cBg, cPanel, cCard, cLine, cText, cDim, cGold, cBtn, cBtnOn, cInput
+    global Volume, Muted, LogPath, ProfileList, GameMode, StPillHwnd
     global StatusPill, ProfileDDL, WordsCount, NewWord
     global WordLV, HistLV, Vol, VolLabel, BtnToggle, BtnMute, StatusVal, LogLine, HistMsg, QuickReply
     global HistSearch, HistChan
@@ -2291,8 +2451,9 @@ BuildMainGui()
     gn := (GameMode = "poe1") ? "Path of Exile 1" : "Path of Exile 2"
     Gui, Main:Add, Text, x18 y40 w320 BackgroundTrans vMainSub, %gn% — chat watcher
     Gui, Main:Font, s9 bold cFFFFFF, Segoe UI
-    Gui, Main:Add, Text, x392 y18 w130 h22 Center 0x200 Background5E9E58 vStatusPill, WATCHING
-    FlatBtn(532, 14, 130, 30, "Trade watch", "BtnWatch", "8A6A28", "FFFFFF")
+    Gui, Main:Add, Text, x392 y18 w130 h22 Center 0x200 Background5E9E58 vStatusPill +HWNDStPillHwnd, WATCHING
+    RegBg(StPillHwnd, "5E9E58", "FFFFFF")
+    FlatBtn(532, 14, 130, 30, "Trade watch", "BtnWatch", "C8A55B", "1E1E22")
 
     Gui, Main:Add, Text, x18 y66 w644 h1 Background%cLine%,
 
@@ -2308,7 +2469,9 @@ BuildMainGui()
     FlatBtn(372, 78, 70, 26, "Export", "BtnExportProfile", cBtn, cText)
     FlatBtn(448, 78, 70, 26, "Import", "BtnImportProfile", cBtn, cText)
 
-    ; words
+    ; words (on a card)
+    Gui, Main:Add, Text, x10 y108 w656 h186 Background%cCard% +HWNDhCardW,
+    RegBg(hCardW, cCard, cCard)
     Gui, Main:Font, s9 bold c%cGold%, Segoe UI
     Gui, Main:Add, Text, x18 y116 w200 h18 BackgroundTrans, WORDS
     Gui, Main:Font, s8 norm c%cDim%, Segoe UI
@@ -2320,28 +2483,30 @@ BuildMainGui()
     FlatBtn(430, 138, 70, 24, "Delete", "BtnDeleteWord", cBtn, cText)
     FlatBtn(506, 138, 86, 24, "Options...", "BtnWordOpts", cBtn, cText)
 
-    Gui, Main:Add, ListView, x18 y170 w628 h116 vWordLV Grid -Multi Background%cPanel% c%cText% gWordDblClick, Word|Cs|WW|Rx|Prio
+    Gui, Main:Add, ListView, x18 y170 w628 h116 vWordLV Grid -Multi Background%cInput% c%cText% gWordDblClick, Word|Cs|WW|Rx|Prio
     Gui, Main:Default
     Gui, Main:ListView, WordLV
-    LV_ModifyCol(1, 380)
-    LV_ModifyCol(2, 60)
-    LV_ModifyCol(3, 60)
-    LV_ModifyCol(4, 60)
-    LV_ModifyCol(5, 68)
+    LV_ModifyCol(1, 352)
+    LV_ModifyCol(2, 48)
+    LV_ModifyCol(3, 48)
+    LV_ModifyCol(4, 48)
+    LV_ModifyCol(5, 60)
 
-    ; history
+    ; history (on a card)
+    Gui, Main:Add, Text, x10 y302 w656 h248 Background%cCard% +HWNDhCardH,
+    RegBg(hCardH, cCard, cCard)
     Gui, Main:Font, s9 bold c%cGold%, Segoe UI
-    Gui, Main:Add, Text, x18 y296 w58 h18 BackgroundTrans, HISTORY
+    Gui, Main:Add, Text, x18 y308 w58 h18 BackgroundTrans, HISTORY
     Gui, Main:Font, s9 norm c%cText%, Segoe UI
-    Gui, Main:Add, Edit, x78 y291 w132 h24 c%cInput% vHistSearch gHistFilterChanged,
-    Gui, Main:Add, DropDownList, x214 y291 w86 vHistChan gHistFilterChanged, All|Global|Trade|Party|Whisper|Guild
+    Gui, Main:Add, Edit, x78 y305 w132 h24 c%cInput% vHistSearch gHistFilterChanged,
+    Gui, Main:Add, DropDownList, x214 y305 w86 vHistChan gHistFilterChanged, All|Global|Trade|Party|Whisper|Guild
     GuiControl, Main:Choose, HistChan, 1
-    Gui, Main:Add, ComboBox, x304 y291 w118 vQuickReply, on my way|still available?|how much?|no thanks
-    FlatBtn(428, 292, 56, 24, "Reply", "BtnQuickReply", cBtn, cText)
-    FlatBtn(490, 292, 46, 24, "Copy",    "BtnCopy",  cBtn, cText)
-    FlatBtn(540, 292, 56, 24, "Whisper", "BtnWhisper", cBtn, cText)
-    FlatBtn(600, 292, 44, 24, "Clear",   "BtnClear", cBtn, cText)
-    Gui, Main:Add, ListView, x18 y320 w628 h112 vHistLV Grid -Multi Background%cPanel% c%cText% gHistDblClick, Time|Ch|Player|Word|Message
+    Gui, Main:Add, ComboBox, x304 y305 w118 vQuickReply, on my way|still available?|how much?|no thanks
+    FlatBtn(428, 306, 56, 24, "Reply", "BtnQuickReply", cBtn, cText)
+    FlatBtn(490, 306, 46, 24, "Copy",    "BtnCopy",  cBtn, cText)
+    FlatBtn(540, 306, 56, 24, "Whisper", "BtnWhisper", cBtn, cText)
+    FlatBtn(600, 306, 44, 24, "Clear",   "BtnClear", cBtn, cText)
+    Gui, Main:Add, ListView, x18 y336 w628 h124 vHistLV Grid -Multi Background%cInput% c%cText% gHistDblClick, Time|Ch|Player|Word|Message
     Gui, Main:Default
     Gui, Main:ListView, HistLV
     LV_ModifyCol(1, 50)     ; Time
@@ -2351,16 +2516,16 @@ BuildMainGui()
     LV_ModifyCol(5, 360)    ; Message (fills width; read full text in the box below)
     GuiControlGet, HistHwnd, Main:Hwnd, HistLV
     Gui, Main:Font, s9 norm c%cText%, Segoe UI
-    Gui, Main:Add, Edit, x18 y438 w628 h104 ReadOnly Multi vHistMsg,
+    Gui, Main:Add, Edit, x18 y466 w628 h72 ReadOnly Multi vHistMsg,
     GuiControl, Main:, HistMsg, Click a history row to read its full message here.
     SetTimer, HistHover, 220
     SetTimer, HistSelPoll, 300
 
-    Gui, Main:Add, Text, x18 y550 w628 h1 Background%cLine%,
+    ; (section cards above replace the old divider lines)
 
     ; controls
-    Gui, Main:Add, Text, x18 y560 w92 h28 Center 0x200 Background%cBtn% c%cText% vBtnToggle gBtnToggle, Stop
-    Gui, Main:Add, Text, x116 y560 w92 h28 Center 0x200 Background%cBtn% c%cText% vBtnMute gBtnMute, Mute
+    Gui, Main:Add, Text, x18 y560 w92 h28 Center Border 0x200 Background%cBtn% c%cText% vBtnToggle gBtnToggle, Stop
+    Gui, Main:Add, Text, x116 y560 w92 h28 Center Border 0x200 Background%cBtn% c%cText% vBtnMute gBtnMute, Mute
     Gui, Main:Font, s8 norm c%cDim%, Segoe UI
     Gui, Main:Add, Text, x216 y568 w30 h16 BackgroundTrans, VOL
     Gui, Main:Add, Slider, x248 y562 w128 vVol gVolChanged ToolTip Range0-100, %Volume%
@@ -2384,6 +2549,12 @@ BuildMainGui()
     RefreshWordList()
     GuiControl, Main:, BtnMute, % (Muted ? "Unmute" : "Mute")
     UpdateStatus()
+    SetTimer, BtnHoverPoll, 120
+    DarkTitleBar(MainHwnd)
+    for i, v in ["ProfileDDL", "NewWord", "HistSearch", "HistChan", "QuickReply"]
+        DarkenVar("Main", v)
+    DarkenVar("Main", "WordLV", "DarkMode_Items")
+    DarkenVar("Main", "HistLV", "DarkMode_Items")
 }
 
 ; --- list / dropdown refreshers ---
@@ -2414,16 +2585,16 @@ RefreshWordList()
 
 UpdateStatus()
 {
-    global Watching, Words, MatchCount, LogPath, cGood, cBad, StatusMsg
+    global Watching, Words, MatchCount, LogPath, cGood, cBad, StatusMsg, StPillHwnd
     if (Watching)
     {
         GuiControl, Main:, StatusPill, % "● WATCHING"
-        GuiControl, Main:+Background%cGood%, StatusPill
+        SetStaticBg(StPillHwnd, cGood)
     }
     else
     {
         GuiControl, Main:, StatusPill, % "○ STOPPED"
-        GuiControl, Main:+Background%cBad%, StatusPill
+        SetStaticBg(StPillHwnd, cBad)
     }
     GuiControl, Main:, StatusVal, % "Words: " . Words.Length() . "   ·   Matches: " . MatchCount . "   ·   " . (Watching ? "listening to chat (every 500 ms)" : "not watching")
     GuiControl, Main:, LogLine, % "Log: " . (LogPath != "" ? LogPath : "(not set)")
@@ -3196,14 +3367,14 @@ ShowSettings()
     global GameMode, SettingsOpen
     SettingsOpen := 1
     Gui, Set:Destroy
-    Gui, Set:New, +OwnerMain, %AppName% — Settings
+    Gui, Set:New, +OwnerMain +HWNDhSetDlg, %AppName% — Settings
     Gui, Set:Color, %cBg%
     Gui, Set:Font, s9 c%cText%, Segoe UI
 
     Gui, Set:Add, Text, x18 y16 w120 BackgroundTrans, Log file:
     Gui, Set:Add, Edit, x18 y36 w400 h24 c%cInput% vS_Log, %LogPath%
     Gui, Set:Font, s9 c%cText%, Segoe UI
-    Gui, Set:Add, Text, x426 y36 w60 h24 Center 0x200 Background%cPanel% gBrowseLog, Browse
+    Gui, Set:Add, Text, x426 y36 w60 h24 Center Border 0x200 Background%cBtn% gBrowseLog, Browse
 
     Gui, Set:Add, Text, x300 y16 w44 BackgroundTrans, Game:
     Gui, Set:Add, DropDownList, x346 y13 w140 c%cInput% vS_Game gSetGameChanged, Path of Exile 2|Path of Exile 1
@@ -3213,7 +3384,7 @@ ShowSettings()
     Gui, Set:Font, s9 c%cText%, Segoe UI
     Gui, Set:Add, Text, x18 y70 w120 BackgroundTrans, Alarm sound (.wav):
     Gui, Set:Add, Edit, x18 y90 w400 h24 c%cInput% vS_Sound, %CustomSound%
-    Gui, Set:Add, Text, x426 y90 w60 h24 Center 0x200 Background%cPanel% gBrowseSound, Browse
+    Gui, Set:Add, Text, x426 y90 w60 h24 Center Border 0x200 Background%cBtn% gBrowseSound, Browse
 
     Gui, Set:Add, Text, x18 y124 w120 BackgroundTrans, Banner position:
     Gui, Set:Add, DropDownList, x18 y144 w120 c%cInput% vS_Pos, top|center|bottom
@@ -3273,11 +3444,14 @@ ShowSettings()
     Gui, Set:Add, Text, x18 y412 w464 BackgroundTrans, The alarm sound is used only if the matched category has no sound of its own.
 
     Gui, Set:Font, s9 c%cText%, Segoe UI
-    Gui, Set:Add, Text, x18 y450 w70 h28 Center 0x200 Background3E5A3E gSetDoSave cFFFFFF, Save
-    Gui, Set:Add, Text, x98 y450 w70 h28 Center 0x200 Background%cPanel% gCloseSettings, Cancel
-    Gui, Set:Add, Text, x178 y450 w90 h28 Center 0x200 Background%cPanel% gTestFromSettings, Test sound
-    Gui, Set:Add, Text, x278 y450 w92 h28 Center 0x200 Background%cPanel% gTestNotify, Test notify
+    Gui, Set:Add, Text, x18 y450 w70 h28 Center Border 0x200 Background3E5A3E gSetDoSave cFFFFFF, Save
+    Gui, Set:Add, Text, x98 y450 w70 h28 Center Border 0x200 Background%cBtn% gCloseSettings, Cancel
+    Gui, Set:Add, Text, x178 y450 w90 h28 Center Border 0x200 Background%cBtn% gTestFromSettings, Test sound
+    Gui, Set:Add, Text, x278 y450 w92 h28 Center Border 0x200 Background%cBtn% gTestNotify, Test notify
 
+    for i, v in ["S_Log", "S_Sound", "S_Pos", "S_Width", "S_Beeps", "S_Cool", "S_Alert", "S_NDiscord", "S_NNtfy", "S_PMin", "S_PMax", "S_BMin", "S_Game"]
+        DarkenVar("Set", v)
+    DarkTitleBar(hSetDlg)
     Gui, Set:Show, w512 h506, %AppName% — Settings
 }
 
@@ -3528,9 +3702,9 @@ return
 ShowCategories()
 {
     global AppName, cBg, cPanel, cLine, cText, cDim, cGold, CatOrder, PaletteOrder, cInput
-    global CatPick, CatColorDDL, CatSwatch2, CatSoundEdit, CatEnabled
+    global CatPick, CatColorDDL, CatSwatch2, CatSoundEdit, CatEnabled, CatSwatchHwnd
     Gui, Cat:Destroy
-    Gui, Cat:New, +OwnerMain, %AppName% — Categories
+    Gui, Cat:New, +OwnerMain +HWNDhCatDlg, %AppName% — Categories
     Gui, Cat:Color, %cBg%
     Gui, Cat:Font, s9 c%cText%, Segoe UI
 
@@ -3545,22 +3719,26 @@ ShowCategories()
     for i, c in PaletteOrder
         colList .= (colList = "" ? "" : "|") . c
     Gui, Cat:Add, DropDownList, x18 y92 w140 c%cInput% vCatColorDDL gCatPreview, %colList%
-    Gui, Cat:Add, Text, x170 y92 w160 h24 Background7A7A82 vCatSwatch2,
+    Gui, Cat:Add, Text, x170 y92 w160 h24 Background7A7A82 vCatSwatch2 +HWNDCatSwatchHwnd,
+    RegBg(CatSwatchHwnd, "7A7A82", "7A7A82")
 
     Gui, Cat:Add, Text, x18 y126 w200 BackgroundTrans, Sound for this channel (.wav):
     Gui, Cat:Add, Edit, x18 y146 w420 h24 c%cInput% vCatSoundEdit,
-    Gui, Cat:Add, Text, x446 y146 w70 h24 Center 0x200 Background%cPanel% gBrowseCatSound, Browse
+    Gui, Cat:Add, Text, x446 y146 w70 h24 Center Border 0x200 Background%cBtn% gBrowseCatSound, Browse
     Gui, Cat:Font, s8 c%cDim%, Segoe UI
     Gui, Cat:Add, Text, x18 y176 w498 BackgroundTrans, Leave empty to use the general alarm sound from Settings.
 
     Gui, Cat:Font, s9 c%cText%, Segoe UI
     Gui, Cat:Add, CheckBox, x18 y202 w320 h24 BackgroundTrans vCatEnabled, Alert for this channel
 
-    Gui, Cat:Add, Text, x18 y238 w80 h28 Center 0x200 Background3E5A3E gCatApply cFFFFFF, Apply
-    Gui, Cat:Add, Text, x108 y238 w90 h28 Center 0x200 Background%cPanel% gCatClose, Close
+    Gui, Cat:Add, Text, x18 y238 w80 h28 Center Border 0x200 Background3E5A3E gCatApply cFFFFFF, Apply
+    Gui, Cat:Add, Text, x108 y238 w90 h28 Center Border 0x200 Background%cBtn% gCatClose, Close
     Gui, Cat:Font, s8 c%cDim%, Segoe UI
     Gui, Cat:Add, Text, x18 y280 w498 BackgroundTrans, Channels: Global (#) · Trade ($) · Party (`%) · Whisper (@From) · Guild (&).
 
+    for i, v in ["CatPick", "CatColorDDL", "CatSoundEdit"]
+        DarkenVar("Cat", v)
+    DarkTitleBar(hCatDlg)
     Gui, Cat:Show, w512 h316, %AppName% — Categories
     Gosub, CatPickChanged
 }
@@ -3579,7 +3757,7 @@ CatPickChanged:
         GuiControl, Cat:ChooseString, CatColorDDL, %colName%
     snd := CatSound.HasKey(pick) ? CatSound[pick] : ""
     GuiControl, Cat:, CatSoundEdit, %snd%
-    GuiControl, Cat:+Background%col%, CatSwatch2
+    SetStaticBg(CatSwatchHwnd, col)
     GuiControl, Cat:, CatEnabled, % (ChanEnabled[pick] ? 1 : 0)
 return
 
@@ -3588,7 +3766,7 @@ CatPreview:
     if (pn = "")
         return
     pcol := Palette[pn]
-    GuiControl, Cat:+Background%pcol%, CatSwatch2
+    SetStaticBg(CatSwatchHwnd, pcol)
 return
 
 BrowseCatSound:
@@ -3637,11 +3815,11 @@ ShowTradeWatch()
 {
     global AppName, cBg, cPanel, cLine, cText, cDim, cInput, PaletteOrder
     global Items, ItemsFile, WatchList, WatchOn, TradeOnly, ItemColor, ItemSound
-    global W_Search, W_Results, W_Watch, W_Enabled, W_TradeOnly, W_Color, W_Swatch, W_Sound
+    global W_Search, W_Results, W_Watch, W_Enabled, W_TradeOnly, W_Color, W_Swatch, W_Sound, WatchSwatchHwnd
     global W_RuleEdit, W_Rules, W_RuleEnabled
 
     Gui, Watch:Destroy
-    Gui, Watch:New, +OwnerMain, %AppName% — Trade Watch
+    Gui, Watch:New, +OwnerMain +HWNDhWatchDlg, %AppName% — Trade Watch
     Gui, Watch:Color, %cBg%
     Gui, Watch:Font, s9 c%cText%, Segoe UI
 
@@ -3653,40 +3831,47 @@ ShowTradeWatch()
     Gui, Watch:Font, s8 c%cDim%, Segoe UI
     Gui, Watch:Add, Text, x18 y236 w360 BackgroundTrans, Type to filter. Double-click a result (or select + Add).
     Gui, Watch:Font, s9 c%cText%, Segoe UI
-    Gui, Watch:Add, Text, x18 y258 w150 h28 Center 0x200 Background3E5A3E gW_Add cFFFFFF, Add to watch
-    Gui, Watch:Add, Text, x174 y258 w150 h28 Center 0x200 Background%cPanel% gW_FetchItems, Update items (API)
+    Gui, Watch:Add, Text, x18 y258 w150 h28 Center Border 0x200 Background3E5A3E gW_Add cFFFFFF, Add to watch
+    Gui, Watch:Add, Text, x174 y258 w150 h28 Center Border 0x200 Background%cBtn% gW_FetchItems, Update items (API)
 
     Gui, Watch:Add, Text, x400 y16 w200 BackgroundTrans, Watched items:
     Gui, Watch:Add, ListBox, x400 y36 w200 h168 c%cInput% vW_Watch gW_WatchPick,
     Gui, Watch:Add, CheckBox, x400 y212 w200 h22 BackgroundTrans vW_Enabled gW_ToggleItem, Alert for this item
-    Gui, Watch:Add, Text, x400 y240 w96 h28 Center 0x200 Background%cPanel% gW_Remove, Remove
-    Gui, Watch:Add, Text, x500 y240 w100 h28 Center 0x200 Background%cPanel% gW_SetPrice, Price alert
+    Gui, Watch:Add, Text, x400 y240 w96 h28 Center Border 0x200 Background%cBtn% gW_Remove, Remove
+    Gui, Watch:Add, Text, x500 y240 w100 h28 Center Border 0x200 Background%cBtn% gW_SetPrice, Price alert
     Gui, Watch:Add, CheckBox, x400 y276 w210 h22 BackgroundTrans vW_TradeOnly, Only alert on trade lines
 
     Gui, Watch:Font, s8 c%cDim%, Segoe UI
     Gui, Watch:Add, Text, x18 y300 w580 BackgroundTrans, Custom rules — matched against the whole message (text or regex). Syntax:  friendly name => regex
     Gui, Watch:Font, s9 c%cText%, Segoe UI
     Gui, Watch:Add, Edit, x18 y320 w440 h24 c%cInput% vW_RuleEdit,
-    Gui, Watch:Add, Text, x466 y320 w136 h24 Center 0x200 Background3E5A3E gW_AddRule cFFFFFF, Add rule
+    Gui, Watch:Add, Text, x466 y320 w136 h24 Center Border 0x200 Background3E5A3E gW_AddRule cFFFFFF, Add rule
     Gui, Watch:Add, ListBox, x18 y352 w440 h130 c%cInput% vW_Rules gW_RulesPick,
     Gui, Watch:Add, CheckBox, x466 y352 w140 h22 BackgroundTrans vW_RuleEnabled gW_ToggleRule, Rule enabled
-    Gui, Watch:Add, Text, x466 y384 w120 h26 Center 0x200 Background%cPanel% gW_RemoveRule, Remove rule
+    Gui, Watch:Add, Text, x466 y384 w120 h26 Center Border 0x200 Background%cBtn% gW_RemoveRule, Remove rule
 
     Gui, Watch:Add, Text, x18 y498 w120 BackgroundTrans, Item alert color:
     colList := ""
     for i, c in PaletteOrder
         colList .= (colList = "" ? "" : "|") . c
     Gui, Watch:Add, DropDownList, x140 y496 w120 c%cInput% vW_Color gW_ColorPreview, %colList%
-    Gui, Watch:Add, Text, x264 y496 w40 h24 Background7A7A82 vW_Swatch,
+    Gui, Watch:Add, Text, x264 y496 w40 h24 Background7A7A82 vW_Swatch +HWNDWatchSwatchHwnd,
+    RegBg(WatchSwatchHwnd, "7A7A82", "7A7A82")
     Gui, Watch:Add, Text, x312 y498 w80 BackgroundTrans, Sound (.wav):
     Gui, Watch:Add, Edit, x396 y496 w150 h24 c%cInput% vW_Sound,
-    Gui, Watch:Add, Text, x552 y496 w60 h24 Center 0x200 Background%cPanel% gW_BrowseSound, Browse
+    Gui, Watch:Add, Text, x552 y496 w60 h24 Center Border 0x200 Background%cBtn% gW_BrowseSound, Browse
 
-    Gui, Watch:Add, Text, x18 y534 w80 h30 Center 0x200 Background3E5A3E gW_Save cFFFFFF, Save
-    Gui, Watch:Add, Text, x108 y534 w80 h30 Center 0x200 Background%cPanel% gW_Close, Close
+    Gui, Watch:Add, Text, x18 y534 w80 h30 Center Border 0x200 Background3E5A3E gW_Save cFFFFFF, Save
+    Gui, Watch:Add, Text, x108 y534 w80 h30 Center Border 0x200 Background%cBtn% gW_Close, Close
     Gui, Watch:Font, s8 c%cDim%, Segoe UI
     Gui, Watch:Add, Text, x198 y540 w420 BackgroundTrans, Rules always fire; item names obey the trade-only filter.
 
+    for i, v in ["W_Search", "W_RuleEdit", "W_Color", "W_Sound"]
+        DarkenVar("Watch", v)
+    DarkenVar("Watch", "W_Results", "DarkMode_Items")
+    DarkenVar("Watch", "W_Watch", "DarkMode_Items")
+    DarkenVar("Watch", "W_Rules", "DarkMode_Items")
+    DarkTitleBar(hWatchDlg)
     Gui, Watch:Show, w620 h600, %AppName% — Trade Watch
 
     Gosub, W_LoadSettings
@@ -3713,7 +3898,7 @@ W_LoadSettings:
     else
         GuiControl, Watch:ChooseString, W_Color, Orange
     GuiControl, Watch:, W_Swatch, 
-    GuiControl, Watch:+Background%ItemColor%, W_Swatch
+    SetStaticBg(WatchSwatchHwnd, ItemColor)
     GuiControl, Watch:, W_Sound, %ItemSound%
     GuiControl, Watch:, W_TradeOnly, %TradeOnly%
     GuiControl, Watch:, W_RuleEdit, 
@@ -3979,7 +4164,7 @@ W_ColorPreview:
     if (pn = "")
         return
     pcol := Palette[pn]
-    GuiControl, Watch:+Background%pcol%, W_Swatch
+    SetStaticBg(WatchSwatchHwnd, pcol)
 return
 
 W_BrowseSound:
