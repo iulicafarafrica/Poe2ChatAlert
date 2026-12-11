@@ -103,7 +103,7 @@ accessory|Icefang Orbit|1
 accessory|Idol of Uldurn|1
 accessory|Igniferis|1
 accessory|Immaculate Adherence|1
-accessory|Infernoclasp|1
+accessory|Molten Tenet|1
 accessory|Ingenuity|1
 accessory|Kalandra's Touch|1
 accessory|Keelhaul|1
@@ -159,8 +159,8 @@ armour|Strider Vest|0
 armour|Runemastered Strider Vest|0
 armour|Exquisite Vest|0
 armour|Runemastered Exquisite Vest|0
-armour|Armoured Vest|0
-armour|Runemastered Armoured Vest|0
+armour|Adorned Coat|0
+armour|Runemastered Adorned Coat|0
 armour|Runeforged Leather Vest|0
 armour|Runemastered Leather Vest|0
 armour|Quilted Vest|0
@@ -248,12 +248,12 @@ armour|Mystic Raiment|0
 armour|Feathered Raiment|0
 armour|Runeforged Feathered Raiment|0
 armour|Runeforged Mystic Raiment|0
-armour|Plated Raiment|0
-armour|Runemastered Plated Raiment|0
+armour|Scholar's Raiment|0
+armour|Runemastered Scholar's Raiment|0
 armour|Havoc Raiment|0
 armour|Runemastered Havoc Raiment|0
-armour|Enlightened Robe|0
-armour|Runemastered Enlightened Robe|0
+armour|Arcane Raiment|0
+armour|Runemastered Arcane Raiment|0
 armour|Runeforged Tattered Robe|0
 armour|Runemastered Tattered Robe|0
 armour|Feathered Robe|0
@@ -460,12 +460,10 @@ armour|Embossed Boots|0
 armour|Sleek Boots|0
 armour|Runeforged Embossed Boots|0
 armour|Runemastered Embossed Boots|0
-armour|Steeltoe Boots|0
 armour|Studded Boots|0
 armour|Runeforged Studded Boots|0
 armour|Cavalry Boots|0
 armour|Runeforged Cavalry Boots|0
-armour|Runeforged Steeltoe Boots|0
 armour|Lizardscale Boots|0
 armour|Serpentscale Boots|0
 armour|Runeforged Serpentscale Boots|0
@@ -841,8 +839,8 @@ armour|Golden Visage|0
 armour|Shabby Hood|0
 armour|Covert Hood|0
 armour|Runemastered Covert Hood|0
-armour|Armoured Cap|0
-armour|Runemastered Armoured Cap|0
+armour|Plumed Cap|0
+armour|Runemastered Plumed Cap|0
 armour|Rotted Hood|0
 armour|Runeforged Shabby Hood|0
 armour|Runemastered Shabby Hood|0
@@ -855,6 +853,7 @@ armour|Runemastered Felt Cap|0
 armour|Lace Hood|0
 armour|Narrow Hood|0
 armour|Runeforged Lace Hood|0
+armour|Runemastered Lace Hood|0
 armour|Swathed Cap|0
 armour|Wrapped Cap|0
 armour|Runeforged Wrapped Cap|0
@@ -1250,7 +1249,7 @@ armour|Serrated Quiver|0
 armour|Primed Quiver|0
 armour|Penetrating Quiver|0
 armour|Ab Aeterno|1
-armour|Aerisvane's Wings|1
+armour|Pledge of Absolution|1
 armour|Alkem Eira|1
 armour|Alpha's Howl|1
 armour|Apep's Supremacy|1
@@ -1350,7 +1349,7 @@ armour|Grip of Winter|1
 armour|Hand of Wisdom and Action|1
 armour|Hateforge|1
 armour|Heatshiver|1
-armour|Horns of Bynden|1
+armour|Horns of Brynden|1
 armour|Horror's Flight|1
 armour|Reverie|1
 armour|Hyrri's Ire|1
@@ -1365,7 +1364,7 @@ armour|Kaltenhalt|1
 armour|Kaom's Heart|1
 armour|Keeper of the Arc|1
 armour|Killjoy|1
-armour|Kingsguard|1
+armour|The Biting Gale|1
 armour|Kitoko's Current|1
 armour|Leer Cast|1
 armour|Legionstride|1
@@ -1438,7 +1437,7 @@ armour|The Brass Dome|1
 armour|The Bringer of Rain|1
 armour|The Coming Calamity|1
 armour|The Covenant|1
-armour|The Dancing Mirage|1
+armour|Vow of Naoma|1
 armour|The Deepest Tower|1
 armour|The Devouring Diadem|1
 armour|The Eternal Spark|1
@@ -1880,7 +1879,7 @@ currency|Ancient Rune of Detonation|0
 currency|Ancient Rune of Retaliation|0
 currency|Rune of Vitality|0
 currency|Rune of the Hunt|0
-currency|Rune of Acrobatics|0
+currency|Rune of Liberation|0
 currency|Rune of Culmination|0
 currency|Rune of Renown|0
 currency|Rune of Accumulation|0
@@ -1924,13 +1923,13 @@ currency|Legacy of Dusk Vigil|0
 currency|Legacy of Edyrn's Tusks|0
 currency|Legacy of Elevore|0
 currency|Legacy of Erian's Cobble|0
-currency|Legacy of A Worthy Foe|0
+currency|Legacy of Eyes of the Runefather|0
 currency|Legacy of Ezomyte Peak|0
 currency|Legacy of Facebreaker|0
 currency|Legacy of Foxshade|0
 currency|Legacy of Greymake|0
 currency|Legacy of Hoghunt|0
-currency|Legacy of Horns of Bynden|0
+currency|Legacy of Horns of Brynden|0
 currency|Legacy of Hrimnor's Hymn|0
 currency|Legacy of Ironbound|0
 currency|Legacy of Keeper of the Arc|0
@@ -2193,7 +2192,7 @@ gem|Freezing Mark|0
 gem|Freezing Salvo|0
 gem|Frost Darts|0
 gem|Frozen Locus|0
-gem|Galvanic Shards|0
+gem|Shockburst Shards|0
 gem|Gas Arrow|0
 gem|Gas Grenade|0
 gem|Gathering Storm|0
@@ -2217,7 +2216,7 @@ gem|Magma Barrier|0
 gem|Magnetic Salvo|0
 gem|Mana Remnants|0
 gem|Mantra of Destruction|0
-gem|Mirage Archer|0
+gem|Projected Mirage|0
 gem|Molten Blast|0
 gem|Mortar Cannon|0
 gem|Oil Barrage|0
@@ -2239,7 +2238,7 @@ gem|Sacrifice|0
 gem|Scavenged Plating|0
 gem|Shard Scavenger|0
 gem|Shield Wall|0
-gem|Shockburst Rounds|0
+gem|Galvanic Rounds|0
 gem|Shockchain Arrow|0
 gem|Siege Cascade|0
 gem|Siphon Elements|0
@@ -2453,17 +2452,17 @@ gem|Whirling Slash|0
 gem|Wind Blast|0
 gem|Wolf Pack|0
 gem|Pounce|0
-gem|Projectile Acceleration I|0
-gem|Projectile Acceleration III|0
-gem|Projectile Acceleration II|0
+gem|Projectile Acceleration|0
+gem|Ballistics|0
+gem|Phasing|0
 gem|Aftershock I|0
 gem|Aftershock II|0
 gem|Ahn's Citadel|0
 gem|Ailith's Chimes|0
-gem|Ambush|0
+gem|Find Weakness|0
 gem|Arcane Surge|0
 gem|Rapid Casting I|0
-gem|Rapid Casting III|0
+gem|Shifting Rapid Casting|0
 gem|Rapid Casting II|0
 gem|Atalui's Bloodletting|0
 gem|Behead I|0
@@ -2472,16 +2471,16 @@ gem|Bhatair's Vengeance|0
 gem|Biting Frost I|0
 gem|Biting Frost II|0
 gem|Blazing Critical|0
-gem|Blind I|0
-gem|Blind II|0
+gem|Surprise Attack|0
+gem|Blinding Potency|0
 gem|Bloodlust|0
 gem|Knockback|0
-gem|Bounty I|0
+gem|Bounty|0
 gem|Bounty II|0
 gem|Break Posture|0
 gem|Brittle Armour|0
 gem|Brutality I|0
-gem|Brutality III|0
+gem|Pure Brutality|0
 gem|Brutality II|0
 gem|Brutus' Brain|0
 gem|Heightened Accuracy I|0
@@ -2504,7 +2503,7 @@ gem|Close Combat II|0
 gem|Cold Exposure|0
 gem|Cold Attunement|0
 gem|Cold Mastery|0
-gem|Cold Penetration|0
+gem|Elemental Penetration|0
 gem|Combo Finisher I|0
 gem|Combo Finisher II|0
 gem|Escalating Poison|0
@@ -2518,18 +2517,18 @@ gem|Corrosion|0
 gem|Corrupting Cry I|0
 gem|Paquate's Pact|0
 gem|Corrupting Cry II|0
-gem|Shock Conduction|0
+gem|Shock Conduction I|0
 gem|Shock Conduction II|0
 gem|Creeping Chill|0
 gem|Crescendo I|0
-gem|Crescendo III|0
+gem|Ancestral Crescendo|0
 gem|Crescendo II|0
 gem|Coursing Current|0
 gem|Deadly Herald|0
 gem|Deadly Poison I|0
 gem|Deadly Poison II|0
-gem|Projectile Deceleration I|0
-gem|Projectile Deceleration II|0
+gem|Heavy Projectiles I|0
+gem|Heavy Projectiles II|0
 gem|Deep Cuts I|0
 gem|Deep Cuts II|0
 gem|Deep Freeze|0
@@ -2545,8 +2544,8 @@ gem|Electrocute|0
 gem|Elemental Army|0
 gem|Elemental Discharge|0
 gem|Elemental Focus|0
-gem|Empowered Sparks I|0
-gem|Empowered Sparks II|0
+gem|Charged Sparks|0
+gem|Polar Sparks|0
 gem|Slow Potency|0
 gem|Energy Barrier|0
 gem|Enraged Warcry I|0
@@ -2557,7 +2556,7 @@ gem|Poison II|0
 gem|Eonyr's Thunder|0
 gem|Essence Harvest|0
 gem|Eternal Flame I|0
-gem|Eternal Flame III|0
+gem|Inferno|0
 gem|Eternal Flame II|0
 gem|Eternal Mark|0
 gem|Execute I|0
@@ -2566,9 +2565,9 @@ gem|Execute II|0
 gem|Expand|0
 gem|Exploit Weakness|0
 gem|Accelerated Growth|0
-gem|Accelerated Growth II|0
+gem|Malignant Growth|0
 gem|Exposing Cry|0
-gem|Fan The Flames|0
+gem|Fan The Flames I|0
 gem|Fan The Flames II|0
 gem|Compressed Duration I|0
 gem|Compressed Duration II|0
@@ -2578,7 +2577,6 @@ gem|Fiery Death|0
 gem|Fire Exposure|0
 gem|Fire Attunement|0
 gem|Fire Mastery|0
-gem|Fire Penetration I|0
 gem|Fire Penetration II|0
 gem|Fist Of Kalguur|0
 gem|Fist of War I|0
@@ -2609,8 +2607,8 @@ gem|Ignite II|0
 gem|Immolate|0
 gem|Impact Shockwave|0
 gem|Impending Doom|0
-gem|Inexorable Critical I|0
-gem|Inexorable Critical II|0
+gem|Inexorable Critical|0
+gem|Avowed Inexorable Critical|0
 gem|Infernal Legion I|0
 gem|Infernal Legion III|0
 gem|Infernal Legion II|0
@@ -2618,8 +2616,8 @@ gem|Cooldown Recovery I|0
 gem|Cooldown Recovery II|0
 gem|Efficiency I|0
 gem|Efficiency II|0
-gem|Jagged Ground I|0
-gem|Jagged Ground II|0
+gem|Jagged Ground|0
+gem|Tectonic Ground|0
 gem|Bleed I|0
 gem|Bleed IV|0
 gem|Bleed III|0
@@ -2634,7 +2632,6 @@ gem|Life Leech II|0
 gem|Lightning Exposure|0
 gem|Lightning Attunement|0
 gem|Lightning Mastery|0
-gem|Lightning Penetration|0
 gem|Lockdown|0
 gem|Longshot I|0
 gem|Longshot II|0
@@ -2643,10 +2640,10 @@ gem|Magnified Area II|0
 gem|Maim|0
 gem|Mana Bounty|0
 gem|Mana Flare|0
-gem|Mark of Siphoning|0
+gem|Mark of Siphoning I|0
 gem|Mark of Siphoning II|0
 gem|Rapid Attacks I|0
-gem|Rapid Attacks III|0
+gem|Frantic Rapid Attacks|0
 gem|Rapid Attacks II|0
 gem|Meat Shield I|0
 gem|Meat Shield II|0
@@ -2657,16 +2654,16 @@ gem|Mobility|0
 gem|Momentum|0
 gem|Murderous Intent|0
 gem|Neural Overload|0
-gem|Nova Projectiles I|0
-gem|Nova Projectiles II|0
+gem|Nova Projectiles|0
+gem|Burst Nova|0
 gem|Oisín's Oath|0
 gem|Olroth's Hubris|0
 gem|Opening Move|0
 gem|Overabundance I|0
 gem|Overabundance II|0
-gem|Overcharge|0
+gem|Overamplification|0
 gem|Stun I|0
-gem|Stun III|0
+gem|Relentless Stun|0
 gem|Stun II|0
 gem|Perpetual Charge|0
 gem|Prolonged Duration I|0
@@ -2675,17 +2672,17 @@ gem|Physical Mastery|0
 gem|Pierce I|0
 gem|Pierce III|0
 gem|Pierce II|0
-gem|Pin I|0
+gem|Pin|0
 gem|Pinpoint Critical|0
 gem|Pin III|0
 gem|Pin II|0
-gem|Practical Magic I|0
+gem|Practical Magic|0
 gem|Practical Magic II|0
 gem|Precision I|0
 gem|Precision II|0
 gem|Premeditation|0
 gem|Elemental Armament I|0
-gem|Elemental Armament III|0
+gem|Elemental Confluence|0
 gem|Elemental Armament II|0
 gem|Charge Profusion I|0
 gem|Charge Profusion II|0
@@ -2711,12 +2708,12 @@ gem|Tectonic Slams|0
 gem|Soul Drain|0
 gem|Mana Leech|0
 gem|Spell Echo|0
-gem|Armour Break I|0
+gem|Armour Break|0
 gem|Armour Break III|0
 gem|Armour Break II|0
 gem|Stormfire|0
 gem|Supercritical|0
-gem|Thrill of the Kill|0
+gem|Thrill of the Kill I|0
 gem|Thrill of the Kill II|0
 gem|Unbreakable|0
 gem|Uncut Support Gem|0
@@ -2748,11 +2745,11 @@ gem|Alignment I|0
 gem|Alignment III|0
 gem|Alignment II|0
 gem|Amanamu's Tithe|0
-gem|Ambrosia|0
+gem|Ambrosia I|0
 gem|Ambrosia II|0
 gem|Ammo Conservation I|0
 gem|Arjun's Medal|0
-gem|Ammo Conservation III|0
+gem|Measured Ammo Conservation|0
 gem|Ammo Conservation II|0
 gem|Ancestral Aid|0
 gem|Ancestral Call I|0
@@ -2775,7 +2772,7 @@ gem|Barbs III|0
 gem|Barbs II|0
 gem|Battershout|0
 gem|Bidding I|0
-gem|Bidding III|0
+gem|Master's Will|0
 gem|Bidding II|0
 gem|Blindside|0
 gem|Hobble|0
@@ -2844,7 +2841,7 @@ gem|Persistent Ground II|0
 gem|Double Barrel I|0
 gem|Double Barrel III|0
 gem|Double Barrel II|0
-gem|Durability|0
+gem|Durability I|0
 gem|Embitter|0
 gem|Enduring Impact I|0
 gem|Enduring Impact II|0
@@ -2862,14 +2859,14 @@ gem|Extraction|0
 gem|Ferocity|0
 gem|Selfless Remnants|0
 gem|First Blood|0
-gem|Flamepierce|0
+gem|Innocence's Ambition|0
 gem|Flow|0
 gem|Fluke|0
 gem|Ixchel's Torment|0
 gem|Focused Curse|0
-gem|Freezefork|0
-gem|Fresh Clip I|0
-gem|Fresh Clip II|0
+gem|Sin's Lament|0
+gem|Fresh Clip|0
+gem|Rapid Clip|0
 gem|Frozen Spite|0
 gem|Gambleshot|0
 gem|Garukhan's Resolve|0
@@ -2893,12 +2890,12 @@ gem|Impale|0
 gem|Boundless Energy I|0
 gem|Boundless Energy II|0
 gem|Incision|0
-gem|Inhibitor|0
+gem|Charge Inhibitor|0
 gem|Innervate|0
 gem|Intense Agony|0
-gem|Remnant Potency I|0
+gem|Remnant Potency|0
 gem|Remnant Potency III|0
-gem|Remnant Potency II|0
+gem|Remnant Resonance|0
 gem|Reinforced Totems I|0
 gem|Reinforced Totems II|0
 gem|Kalisa's Crescendo|0
@@ -2908,7 +2905,7 @@ gem|Kulemak's Dominion|0
 gem|Kurgal's Leash|0
 gem|Last Gasp|0
 gem|Leverage|0
-gem|Living Lightning|0
+gem|Living Lightning I|0
 gem|Living Lightning II|0
 gem|Long Fuse I|0
 gem|Long Fuse II|0
@@ -2934,8 +2931,8 @@ gem|Dominus' Grasp|0
 gem|Poison Spores|0
 gem|Potential|0
 gem|Practiced Combo|0
-gem|Profanity I|0
-gem|Profanity II|0
+gem|Profanity|0
+gem|Pervasive Profanity|0
 gem|Prototype Seventeen|0
 gem|Punch Through|0
 gem|Pursuit I|0
@@ -2951,7 +2948,7 @@ gem|Overreach|0
 gem|Rearm I|0
 gem|Rearm II|0
 gem|Refraction I|0
-gem|Refraction III|0
+gem|Subjugation|0
 gem|Refraction II|0
 gem|Retaliate I|0
 gem|Retaliate II|0
@@ -2968,7 +2965,7 @@ gem|Rime|0
 gem|Rip|0
 gem|Ritualistic Curse|0
 gem|Romira's Requital|0
-gem|Rupture|0
+gem|Compound Fracture|0
 gem|Rusted Spikes|0
 gem|Sacrificial Lamb I|0
 gem|Sacrificial Lamb II|0
@@ -2977,7 +2974,7 @@ gem|See Red|0
 gem|Seraph's Heart|0
 gem|Shocking Leap|0
 gem|Electromagnetism|0
-gem|Mark for Death|0
+gem|Mark for Death I|0
 gem|Mark for Death II|0
 gem|Skittering Stone I|0
 gem|Skittering Stone II|0
@@ -3000,7 +2997,7 @@ gem|Styrn's Ferocity|0
 gem|Styrn's Mountain|0
 gem|Encroaching Ground|0
 gem|Swift Affliction I|0
-gem|Swift Affliction III|0
+gem|Acute Affliction|0
 gem|Swift Affliction II|0
 gem|Syzygy|0
 gem|Tacati's Ire|0
@@ -3028,8 +3025,8 @@ gem|Unerring Power|0
 gem|Unsteady Tempo|0
 gem|Untouchable|0
 gem|Unyielding|0
-gem|Upheaval I|0
-gem|Upheaval II|0
+gem|Upheaval|0
+gem|Seismic Upheaval|0
 gem|Upwelling I|0
 gem|Upwelling II|0
 gem|Uul-Netol's Embrace|0
@@ -3140,9 +3137,9 @@ map|Unforeseen Consequences|1
 map|Visions of Paradise|1
 map|Wraeclast Besieged|1
 weapon|Glass Shank|0
-weapon|Kris Knife|0
+weapon|Phantom Kris|0
 weapon|Parrying Dagger|0
-weapon|Arcane Dirk|0
+weapon|Charged Dirk|0
 weapon|Cinquedea|0
 weapon|Crone Knife|0
 weapon|Simple Dagger|0
@@ -3216,7 +3213,7 @@ weapon|Runeforged Morning Star|0
 weapon|Hardwood Spear|0
 weapon|Seaglass Spear|0
 weapon|Akoyan Spear|0
-weapon|Sword Spear|0
+weapon|Bladed Spear|0
 weapon|Striking Spear|0
 weapon|Helix Spear|0
 weapon|Ironhead Spear|0
@@ -3251,15 +3248,15 @@ weapon|Runeforged Forked Spear|0
 weapon|Runeforged Barbed Spear|0
 weapon|Shortsword|0
 weapon|Runic Shortsword|0
-weapon|Messer|0
+weapon|Kopis|0
 weapon|Commander Sword|0
-weapon|Dark Blade|0
+weapon|Falchion|0
 weapon|Broadsword|0
-weapon|Vampiric Blade|0
+weapon|Sanctuary Sword|0
 weapon|Scimitar|0
 weapon|Charred Shortsword|0
 weapon|Sickle Sword|0
-weapon|Falchion|0
+weapon|Slaughter Blade|0
 weapon|Treasured Blade|0
 weapon|Cutlass|0
 weapon|Rattling Sceptre|0
@@ -3342,7 +3339,7 @@ weapon|Runemastered Dyad Crossbow|0
 weapon|Wrapped Quarterstaff|0
 weapon|Smooth Quarterstaff|0
 weapon|Dreaming Quarterstaff|0
-weapon|Wyrm Quarterstaff|0
+weapon|Aeonic Quarterstaff|0
 weapon|Long Quarterstaff|0
 weapon|Reaching Quarterstaff|0
 weapon|Striking Quarterstaff|0
@@ -3466,18 +3463,18 @@ weapon|Runeforged Leaden Greathammer|0
 weapon|Runeforged Crumbling Maul|0
 weapon|Runeforged Pointed Maul|0
 weapon|Corroded Longsword|0
-weapon|Ancient Greatblade|0
-weapon|Flanged Greatblade|0
-weapon|Regalia Longsword|0
-weapon|Ultra Greatsword|0
-weapon|Iron Greatsword|0
-weapon|Blessed Claymore|0
-weapon|Broad Greatsword|0
-weapon|Rippled Greatsword|0
-weapon|Arced Longsword|0
-weapon|Stone Greatsword|0
-weapon|Obsidian Greatsword|0
-weapon|Keen Greatsword|0
+weapon|Chieftain Sword|0
+weapon|Claymore|0
+weapon|Twilight Longsword|0
+weapon|Montante|0
+weapon|Bastard Sword|0
+weapon|Vampiric Longsword|0
+weapon|Rippled Longsword|0
+weapon|Ritual Sword|0
+weapon|Arced Blade|0
+weapon|Flourished Longsword|0
+weapon|Saw Blade|0
+weapon|Arming Longsword|0
 weapon|Adonia's Ego|1
 weapon|Amor Mandragora|1
 weapon|Atziri's Contempt|1
