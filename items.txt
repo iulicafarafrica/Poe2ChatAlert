@@ -1386,6 +1386,7 @@ armour|Myris Uxor|1
 armour|Necromantle|1
 armour|Nightfall|1
 armour|Nightscale|1
+armour|Nightwalker|1
 armour|Nocturne|1
 armour|Northpaw|1
 armour|Oaksworn|1
@@ -2310,6 +2311,7 @@ gem|Bind Spectre|0
 gem|Bitter Dead|0
 gem|Blasphemy|0
 gem|Blood Hunt|0
+gem|Bloodied Blade|0
 gem|Bone Offering|0
 gem|Boneshatter|0
 gem|Cast on Critical|0
@@ -2319,6 +2321,7 @@ gem|Cast on Freeze|0
 gem|Cast on Ignite|0
 gem|Cast on Minion Death|0
 gem|Cast on Shock|0
+gem|Charged Slash|0
 gem|Charged Staff|0
 gem|Comet|0
 gem|Conductive Runes|0
@@ -2332,10 +2335,12 @@ gem|Earthquake|0
 gem|Earthshatter|0
 gem|Ember Fusillade|0
 gem|Enfeeble|0
+gem|Engage|0
 gem|Escape Shot|0
 gem|Essence Drain|0
 gem|Eternal March|0
 gem|Eternal Rage|0
+gem|Ethereal Knives|0
 gem|Explosive Transmutation|0
 gem|Eye of Winter|0
 gem|Falling Thunder|0
@@ -2346,6 +2351,7 @@ gem|Flame Wall|0
 gem|Flammability|0
 gem|Flicker Strike|0
 gem|Fragments Of The Past|0
+gem|Freezing Trap|0
 gem|Frostbolt|0
 gem|Frost Bomb|0
 gem|Frostflame Nova|0
@@ -2390,11 +2396,13 @@ gem|Artillery Ballista|0
 gem|Rolling Magma|0
 gem|Rolling Slam|0
 gem|Runic Reprieve|0
+gem|Sand Scour|0
 gem|Savage Fury|0
 gem|Seismic Cry|0
 gem|Shattering Palm|0
 gem|Shield Charge|0
 gem|Shockwave Totem|0
+gem|Shroud|0
 gem|Skeletal Arsonist|0
 gem|Skeletal Brute|0
 gem|Skeletal Cleric|0
@@ -2439,6 +2447,7 @@ gem|Uncut Skill Gem (Level 7)|0
 gem|Uncut Skill Gem (Level 8)|0
 gem|Uncut Skill Gem (Level 9)|0
 gem|Verisium Manifestations|0
+gem|Viper Strike|0
 gem|Volcanic Fissure|0
 gem|Volcano|0
 gem|Voltaic Barrier|0
@@ -3411,6 +3420,8 @@ weapon|Runemastered Nettle Talisman|0
 weapon|Runeforged Familial Talisman|0
 weapon|Runemastered Familial Talisman|0
 weapon|Runeforged Vicious Talisman|0
+weapon|Basket Trap|0
+weapon|Clay Trap|0
 weapon|Splitting Greataxe|0
 weapon|Ember Greataxe|0
 weapon|Ceremonial Halberd|0
@@ -3534,6 +3545,7 @@ weapon|Sanguine Diviner|1
 weapon|Sculpted Suffering|1
 weapon|Seeing Stars|1
 weapon|Serle's Grit|1
+weapon|Seske's Spoon|1
 weapon|Shyaba|1
 weapon|Sire of Shards|1
 weapon|Skysliver|1
